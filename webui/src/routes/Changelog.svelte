@@ -88,6 +88,7 @@
 		</nav>
 
 		<Card size="none" class="overflow-hidden border-slate-200 bg-white shadow-md">
+			<div class="overflow-x-auto">
 			<Table hoverable={true} striped={true}>
 				<TableHead class="border-b bg-slate-50 text-xs text-slate-500 uppercase">
 					<TableHeadCell class="py-4"
@@ -138,6 +139,7 @@
 					{/each}
 				</TableBody>
 			</Table>
+			</div>
 		</Card>
 	{/if}
 </div>

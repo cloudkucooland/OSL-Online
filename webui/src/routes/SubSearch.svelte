@@ -95,14 +95,15 @@
 
 	{#if result}
 		<Card size="none" class="overflow-hidden border-slate-200 shadow-md">
-			<Table hoverable={true}>
-				<TableHead class="border-b bg-slate-100">
-					<TableHeadCell class="w-12 text-center">#</TableHeadCell>
-					<TableHeadCell>Institution Name</TableHeadCell>
-					<TableHeadCell>Attention</TableHeadCell>
-					<TableHeadCell class="text-right">Action</TableHeadCell>
-				</TableHead>
-				<TableBody>
+			<div class="overflow-x-auto">
+				<Table hoverable={true}>
+					<TableHead class="border-b bg-slate-100">
+						<TableHeadCell class="w-12 text-center">#</TableHeadCell>
+						<TableHeadCell>Institution Name</TableHeadCell>
+						<TableHeadCell>Attention</TableHeadCell>
+						<TableHeadCell class="text-right">Action</TableHeadCell>
+					</TableHead>
+					<TableBody>
 					{#each result as r, i}
 						<TableBodyRow class="group cursor-pointer" onclick={() => push(`/subscriber/${r.ID}`)}>
 							<TableBodyCell class="text-center font-mono text-xs text-slate-400"
@@ -141,6 +142,7 @@
 					{/each}
 				</TableBody>
 			</Table>
+			</div>
 		</Card>
 	{/if}
 </div>

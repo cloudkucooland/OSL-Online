@@ -46,7 +46,7 @@
 			placeholder="Address Line 2"
 			{disabled}
 		/>
-		<div class="grid grid-cols-2 gap-2">
+		<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
 			<Input
 				id="City"
 				value={data.City}
@@ -62,7 +62,7 @@
 				{disabled}
 			/>
 		</div>
-		<div class="grid grid-cols-2 gap-2">
+		<div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
 			<Input
 				id="Country"
 				value={data.Country}
