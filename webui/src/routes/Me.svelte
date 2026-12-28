@@ -19,7 +19,7 @@
 	import {
 		getMeFromServer,
 		updateMe,
-		getChapters,
+		getCachedChapters,
 		updateMeChapters,
 		getMeChapters,
 		oslname,

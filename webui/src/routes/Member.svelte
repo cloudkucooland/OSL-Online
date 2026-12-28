@@ -27,7 +27,7 @@
 		getMember,
 		updateMember,
 		getMemberChapters,
-		getChapters,
+		getCachedChapters,
 		updateMemberChapters,
 		oslname,
 		vcard,
