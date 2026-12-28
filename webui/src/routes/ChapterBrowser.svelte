@@ -4,7 +4,7 @@
 	import { BookOpenOutline, EnvelopeOutline, PhoneOutline } from 'flowbite-svelte-icons';
 	import { toast } from '@zerodevx/svelte-toast';
 	import { push } from 'svelte-spa-router';
-	import { oslname, getChapters, getChapterMembers } from '../oo';
+	import { oslname, getCachedChapters, getChapterMembers } from '../oo';
 
 	let { params = {} } = $props();
 	let chaps = $state([]);
@@ -20,7 +20,8 @@
 		loading = true;
 		try {
 			members = await getChapterMembers(selected);
-			const chap = oo.chaptercache.find((c: any) => c.ID == selected);
+			const chapters = await getCachedChapters();
+			const chap = chapters.find((c: any) => c.ID == selected);
 			prior = chap?.Prior;
 		} catch (err: any) {
 			toast.push(err.message);
@@ -42,14 +43,11 @@
 			return;
 		}
 
-		if (!oo.chaptercache) {
-			try {
-				oo.chaptercache = await getChapters();
-			} catch (err: any) {
-				toast.push(err.message);
-			}
+		try {
+			chaps = await getCachedChapters();
+		} catch (err: any) {
+			toast.push(err.message);
 		}
-		chaps = oo.chaptercache || [];
 
 		if (params.id) {
 			selected = params.id;

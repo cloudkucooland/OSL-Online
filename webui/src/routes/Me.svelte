@@ -66,12 +66,7 @@
 			const [m, myChaps] = await Promise.all([getMeFromServer(), getMeChapters()]);
 			member = m;
 			selectedChapters = myChaps;
-			if (oo.chaptercache) {
-				chaps = oo.chaptercache;
-			} else {
-				chaps = await getChapters();
-				oo.chaptercache = chaps;
-			}
+			chaps = await getCachedChapters();
 		} catch (err: any) {
 			toast.push(err.message);
 		} finally {

@@ -275,11 +275,21 @@ export async function getChangelog(id) {
 	return payload.map((row) => ({ ...row, Date: cleanDateFormat(row.Date) }));
 }
 
+let cachedChapters = null;
+let cachedLocalities = null;
+
 export async function getChapters() {
 	console.log('getChapters');
 	const res = await apiCall('/chapter');
 	const payload = await res.json();
 	return payload.map((c) => ({ ...c, value: c.ID, name: c.Name }));
+}
+
+export async function getCachedChapters(forceRefresh = false) {
+	if (!cachedChapters || forceRefresh) {
+		cachedChapters = await getChapters();
+	}
+	return cachedChapters;
 }
 
 export async function getMeChapters() {
@@ -333,6 +343,18 @@ export async function getLocalities() {
 		value: c.JointCode,
 		name: `${c.CountryCode}: ${c.Locality}`
 	}));
+}
+
+export async function getCachedLocalities(forceRefresh = false) {
+	if (!cachedLocalities || forceRefresh) {
+		cachedLocalities = await getLocalities();
+	}
+	return cachedLocalities;
+}
+
+export function invalidateCaches() {
+	cachedChapters = null;
+	cachedLocalities = null;
 }
 
 export async function getLocalityMembers(loc) {

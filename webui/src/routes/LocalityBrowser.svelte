@@ -4,7 +4,7 @@
 	import { InfoCircleOutline, MapPinAltOutline } from 'flowbite-svelte-icons';
 	import { toast } from '@zerodevx/svelte-toast';
 	import { push } from 'svelte-spa-router';
-	import { oslname, getLocalities, getLocalityMembers } from '../oo';
+	import { oslname, getCachedLocalities, getLocalityMembers } from '../oo';
 
 	const oo = getContext('oo');
 
@@ -35,7 +35,7 @@
 	}
 
 	async function load() {
-		locs = await getLocalities();
+		locs = await getCachedLocalities();
 		return locs;
 	}
 

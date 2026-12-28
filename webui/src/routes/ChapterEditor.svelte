@@ -1,9 +1,9 @@
 <script lang="ts">
 	import { onMount, getContext } from 'svelte';
-	import { Select, Input, Label, Card, Heading, Button, Spinner, Hr } from 'flowbite-svelte';
+	import { Select, Input, Label, Card, Heading, Button, Spinner, Hr, Breadcrumb, BreadcrumbItem } from 'flowbite-svelte';
 	import { toast } from '@zerodevx/svelte-toast';
 	import { push } from 'svelte-spa-router';
-	import { getChapters } from '../oo';
+	import { getCachedChapters } from '../oo';
 
 	const oo = getContext('oo');
 
@@ -21,11 +21,7 @@
 
 	onMount(async () => {
 		try {
-			if (oo.chaptercache) {
-				chaps = oo.chaptercache;
-			} else {
-				chaps = await getChapters();
-			}
+			chaps = await getCachedChapters();
 			if (params.id) {
 				selected = parseInt(params.id);
 				const c = chaps.find((i) => i.ID == selected);
@@ -43,11 +39,7 @@
 
 	async function load() {
 		loading = true;
-		if (oo.chaptercache) {
-			chaps = oo.chaptercache;
-		} else {
-			chaps = await getChapters();
-		}
+		chaps = await getCachedChapters();
 		return chaps;
 	}
 
@@ -77,6 +69,15 @@
 </svelte:head>
 
 <div class="mx-auto max-w-4xl space-y-6 p-6">
+	<Breadcrumb
+		aria-label="Chapter editor navigation"
+		class="rounded-lg border border-slate-100 bg-slate-50 px-4 py-2"
+	>
+		<BreadcrumbItem href="#/" home>Home</BreadcrumbItem>
+		<BreadcrumbItem href="#/chapterbrowser">Chapters</BreadcrumbItem>
+		<BreadcrumbItem>Chapter Editor</BreadcrumbItem>
+	</Breadcrumb>
+
 	<Card size="none" class="border-slate-200 p-6 shadow-sm">
 		<Heading tag="h2" class="mb-6 text-2xl font-bold text-slate-900">Chapter Editor</Heading>
 
